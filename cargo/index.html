@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1920, height=1080, initial-scale=1.0">
+    <title>자재 확인 - 시운전 Check Man</title>
+    <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+    <link rel="stylesheet" href="../css/common.css" />
+    <link rel="stylesheet" href="../css/boarding.css" />
+    <link rel="stylesheet" href="../css/cargo.css" />
+</head>
+
+<body>
+    <div class="kiosk">
+
+        <!-- Top Bar -->
+        <div class="top-bar">
+            <div class="top-left">
+                <div class="logo-box">
+                    <svg width="211" height="71" viewBox="0 0 211 71" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <g clip-path="url(#clip0_130_2460)">
+                            <path d="M28.978 36.4391C27.9744 27.1728 37.6337 19.7848 50.6801 19.91C63.601 20.0353 75.0166 27.5485 76.0202 36.8148C77.0237 46.0811 67.3644 53.4691 54.4435 53.3439C41.2717 53.2187 29.9815 45.5802 28.978 36.4391ZM78.4036 39.194C77.2746 27.7989 64.2283 18.4074 49.3002 18.2822C34.2467 18.157 23.082 27.4233 24.3365 38.8183C25.4655 50.2134 38.5118 59.6049 53.4399 59.7302C68.368 59.8554 79.5327 50.7143 78.4036 39.194Z" fill="#F7BB82" />
+                            <path d="M55.8234 59.9806C48.4221 67.6191 36.6302 68.2452 29.4797 61.358C22.3293 54.4709 22.4548 42.7002 29.7306 35.0617C37.132 27.4233 48.9239 26.7972 56.0743 33.6843C63.2247 40.5714 63.0993 52.3422 55.8234 59.9806ZM28.6016 34.8113C20.0713 43.7019 19.9459 57.4762 28.2253 65.4903C36.6302 73.5044 50.3038 72.7531 58.8341 63.8624C67.3644 54.9718 67.4899 41.1975 59.085 33.1834C50.8056 25.1693 37.1319 25.9206 28.6016 34.8113Z" fill="#F4A051" />
+                            <path d="M29.3543 6.1358C44.6587 0.375664 59.7122 6.26103 63.0993 19.0335C66.4863 31.9312 56.827 46.9577 41.5226 52.7178C26.2182 58.3527 11.0392 52.5926 7.77762 39.6949C4.39058 26.9224 14.0499 11.8959 29.3543 6.1358ZM15.1789 11.0194C-0.627258 23.5414 -4.76697 41.6984 6.14682 51.5908C17.0606 61.4832 38.7628 59.3545 54.5689 46.7072C70.5006 34.1852 74.5148 16.0282 63.601 6.1358C52.6873 -3.63139 30.9851 -1.50264 15.1789 11.0194Z" fill="#ED7100" />
+                            <path d="M106.629 27.9242H89.0665V25.1693H106.629V27.9242ZM97.8477 40.1958C95.5897 40.1958 93.8335 39.6949 92.4536 38.5679C91.0737 37.4409 90.321 36.0635 90.321 34.5608C90.321 33.0582 91.0737 31.6808 92.4536 30.5538C93.8335 29.4268 95.5897 28.9259 97.8477 28.9259C100.106 28.9259 101.862 29.4268 103.242 30.5538C104.622 31.6808 105.374 33.0582 105.374 34.5608C105.374 36.0635 104.622 37.4409 103.242 38.5679C101.862 39.6949 100.106 40.1958 97.8477 40.1958ZM99.2276 46.582H114.407V49.5873H98.2241C94.7116 49.5873 92.9553 47.9594 92.9553 44.7037V41.5732H96.8442V44.2028C96.9696 45.8307 97.7223 46.582 99.2276 46.582ZM93.3317 21.2875H102.364V24.1675H93.3317V21.2875ZM97.8477 37.4409C98.8513 37.4409 99.7294 37.1905 100.482 36.5644C101.235 36.0635 101.611 35.3122 101.611 34.4356C101.611 33.5591 101.235 32.933 100.482 32.3069C99.7294 31.806 98.8513 31.4303 97.8477 31.4303C96.8442 31.4303 95.9661 31.6808 95.2134 32.3069C94.4607 32.933 94.0844 33.5591 94.0844 34.4356C94.0844 35.3122 94.4607 35.9383 95.2134 36.5644C95.9661 37.1905 96.8442 37.4409 97.8477 37.4409ZM114.156 28.9259H118.17V31.9312H114.156V41.8236H110.267V21.7884H114.156V28.9259Z" fill="black" />
+                            <path d="M128.331 40.0705C126.951 39.8201 125.822 39.3192 124.819 38.5679C123.439 37.4409 122.811 36.1887 122.811 34.5608C122.811 33.0582 123.564 31.6808 124.944 30.5538C126.324 29.4268 128.08 28.9259 130.338 28.9259C132.596 28.9259 134.352 29.4268 135.732 30.5538C137.112 31.6808 137.865 33.0582 137.865 34.5608C137.865 36.0635 137.238 37.4409 135.858 38.5679C134.854 39.3192 133.725 39.8201 132.345 40.0705V43.0758H136.736C140.625 43.0758 142.632 41.5732 142.632 38.5679V21.7884H146.521V31.1799H150.535V34.3104H146.521V49.8377H142.632V44.5785C141.503 45.5802 139.747 46.0811 137.363 46.0811H120.804V43.0758H128.331V40.0705ZM138.994 27.9242H121.432V25.1693H138.994V27.9242ZM125.822 21.2875H134.854V24.1675H125.822V21.2875ZM130.338 37.4409C131.342 37.4409 132.22 37.1905 132.973 36.5644C133.725 36.0635 134.102 35.3122 134.102 34.4356C134.102 33.5591 133.725 32.933 132.973 32.3069C132.22 31.806 131.342 31.4303 130.338 31.4303C129.335 31.4303 128.457 31.6808 127.704 32.3069C126.951 32.933 126.575 33.5591 126.575 34.4356C126.575 35.3122 126.951 35.9383 127.704 36.5644C128.457 37.1905 129.335 37.4409 130.338 37.4409Z" fill="black" />
+                            <path d="M155.804 30.3033C155.804 28.0494 156.807 26.0459 158.94 24.5432C161.072 22.9153 163.832 22.164 167.219 22.164C170.732 22.164 173.492 22.9153 175.499 24.5432C177.631 26.1711 178.635 28.0494 178.635 30.3033C178.635 32.5573 177.631 34.5608 175.499 36.0635C173.868 37.3157 171.735 38.067 169.226 38.3175V43.5767H181.52V46.7072H153.044V43.5767H165.338V38.3175C162.829 38.067 160.696 37.3157 159.065 36.0635C156.933 34.5608 155.804 32.6825 155.804 30.3033ZM174.746 30.3033C174.746 28.8007 173.993 27.5485 172.614 26.5467C171.234 25.545 169.477 25.0441 167.219 25.0441C165.087 25.0441 163.205 25.545 161.825 26.5467C160.445 27.5485 159.818 28.8007 159.818 30.3033C159.818 31.806 160.445 33.0582 161.825 34.06C163.205 35.0617 164.961 35.5626 167.219 35.5626C169.352 35.5626 171.108 35.0617 172.614 34.06C173.993 33.0582 174.746 31.806 174.746 30.3033Z" fill="black" />
+                            <path d="M194.943 23.9171C194.943 27.7989 195.821 30.9295 197.703 33.0582C199.083 34.6861 200.713 35.8131 202.219 36.3139V39.3192C199.71 38.9436 197.452 37.6914 195.194 35.5626C194.316 34.6861 193.563 33.6843 192.936 32.5573C192.308 33.6843 191.556 34.6861 190.678 35.5626C188.545 37.6914 186.162 38.9436 183.653 39.3192V36.3139C185.284 35.8131 186.789 34.6861 188.169 33.0582C189.925 30.9295 190.929 27.9242 190.929 23.9171V22.164H194.817V23.9171H194.943ZM195.821 46.582H211V49.5873H194.943C191.43 49.5873 189.674 47.9594 189.674 44.7037V40.321H193.563V44.2028C193.563 45.8307 194.316 46.582 195.821 46.582ZM206.735 21.7884H210.624V41.8236H206.735V33.8095H199.71V30.8042H206.735V28.0494H199.71V25.0441H206.735V21.7884Z" fill="black" />
+                        </g>
+                        <defs>
+                            <clipPath id="clip0_130_2460">
+                                <rect width="211" height="71" fill="white" />
+                            </clipPath>
+                        </defs>
+                    </svg>
+                </div>
+                <div class="brand">
+                    <h1>시운전 Check Man</h1>
+                </div>
+            </div>
+            <div class="top-right">
+                <div class="date" id="currentDate"></div>
+                <div class="time" id="currentTime"></div>
+            </div>
+        </div>
+
+        <!-- Page Header -->
+        <div class="page-header">
+            <button class="btn-back" onclick="location.href='../index.html'" title="메인으로 돌아가기">
+                <svg viewBox="0 0 24 24">
+                    <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z" />
+                </svg>
+            </button>
+            <span class="page-title">자재 확인</span>
+        </div>
+
+        <!-- Main Content -->
+        <div class="content">
+
+            <!-- Input Panel -->
+            <div class="input-panel">
+                <h2>자재 정보 조회</h2>
+                <p class="desc">DIGISHIP에 등록된 자재명과 담당자 정보를 입력해 주세요.</p>
+
+                <div class="form-group">
+                    <label>자재명<span class="required">*</span></label>
+                    <div class="input-wrap">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M20 2H4c-1 0-2 1-2 2v3.01c0 .72.43 1.34 1 1.69V20c0 1.1 1.1 2 2 2h14c.9 0 2-.9 2-2V8.7c.57-.35 1-.97 1-1.69V5c0-1-1-3-2-3zm-5 12H9v-2h6v2zm5-7H4V5h16v2z" />
+                        </svg>
+                        <input type="text" id="inputCargo" placeholder="엔진 베어링" autocomplete="off" />
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>담당자 이름<span class="required">*</span></label>
+                    <div class="input-wrap">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
+                        </svg>
+                        <input type="text" id="inputManager" placeholder="홍길동" autocomplete="off" />
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>담당자 전화번호<span class="required">*</span></label>
+                    <div class="input-wrap">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" />
+                        </svg>
+                        <input type="tel" id="inputPhone" placeholder="010-0000-0000" autocomplete="off" />
+                    </div>
+                </div>
+
+                <div class="btn-row">
+                    <button class="btn-primary" onclick="searchCargo()">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z" />
+                        </svg>
+                        조회하기
+                    </button>
+                    <button class="btn-secondary" onclick="clearForm()" title="초기화">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M17.65 6.35C16.2 4.9 14.21 4 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08c-.82 2.33-3.04 4-5.65 4-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Result Panel -->
+            <div class="result-panel">
+
+                <!-- Empty State -->
+                <div class="empty-state" id="emptyState">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M20 2H4c-1 0-2 1-2 2v3.01c0 .72.43 1.34 1 1.69V20c0 1.1 1.1 2 2 2h14c.9 0 2-.9 2-2V8.7c.57-.35 1-.97 1-1.69V5c0-1-1-3-2-3zm-5 12H9v-2h6v2zm5-7H4V5h16v2z" />
+                    </svg>
+                    <p>자재 정보를 조회해 주세요</p>
+                    <span class="hint">자재명과 담당자 정보 입력 후 조회 버튼을 누르세요</span>
+                </div>
+
+                <!-- Result Card -->
+                <div class="result-card" id="resultCard">
+                    <div class="result-header">
+                        <div class="result-badge">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />
+                            </svg>
+                            자재 확인됨
+                        </div>
+                        <span class="result-name" id="resultManagerName"></span>
+                    </div>
+
+                    <div class="result-items">
+                        <div class="result-item">
+                            <div class="result-item-icon cargo-icon">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M20 2H4c-1 0-2 1-2 2v3.01c0 .72.43 1.34 1 1.69V20c0 1.1 1.1 2 2 2h14c.9 0 2-.9 2-2V8.7c.57-.35 1-.97 1-1.69V5c0-1-1-3-2-3zm-5 12H9v-2h6v2zm5-7H4V5h16v2z" />
+                                </svg>
+                            </div>
+                            <div class="result-item-text">
+                                <div class="result-item-label">자재명</div>
+                                <div class="result-item-value" id="resultCargoName"></div>
+                            </div>
+                        </div>
+
+                        <div class="result-item">
+                            <div class="result-item-icon qty-icon">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 14l-5-5 1.41-1.41L12 14.17l7.59-7.59L21 8l-9 9z" />
+                                </svg>
+                            </div>
+                            <div class="result-item-text">
+                                <div class="result-item-label">수량 / 중량</div>
+                                <div class="result-item-value" id="resultQty"></div>
+                            </div>
+                        </div>
+
+                        <div class="result-item">
+                            <div class="result-item-icon ship">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M20 21c-1.39 0-2.78-.47-4-1.32-2.44 1.71-5.56 1.71-8 0C6.78 20.53 5.39 21 4 21H2v2h2c1.38 0 2.74-.35 4-.99 2.52 1.29 5.48 1.29 8 0 1.26.65 2.62.99 4 .99h2v-2h-2zM3.95 19H4c1.6 0 3.02-.88 4-2 .98 1.12 2.4 2 4 2s3.02-.88 4-2c.98 1.12 2.4 2 4 2h.05l1.89-6.68c.08-.26.06-.54-.06-.78s-.34-.42-.6-.5L20 10.62V6c0-1.1-.9-2-2-2h-3V1H9v3H6c-1.1 0-2 .9-2 2v4.62l-1.29.42c-.26.08-.48.26-.6.5s-.14.52-.05.78L3.95 19zM6 6h12v3.97L12 8 6 9.97V6z" />
+                                </svg>
+                            </div>
+                            <div class="result-item-text">
+                                <div class="result-item-label">선적 호선</div>
+                                <div class="result-item-value" id="resultShip"></div>
+                            </div>
+                        </div>
+
+                        <div class="result-item">
+                            <div class="result-item-icon time">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z" />
+                                </svg>
+                            </div>
+                            <div class="result-item-text">
+                                <div class="result-item-label">통선 출발 일시</div>
+                                <div class="result-item-value" id="resultTime"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button class="btn-confirm" onclick="confirmCargo()">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />
+                        </svg>
+                        선적 확인
+                    </button>
+                </div>
+
+                <!-- Error Card -->
+                <div class="error-card" id="errorCard">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z" />
+                    </svg>
+                    <div class="error-title">자재 정보를 찾을 수 없습니다</div>
+                    <div class="error-desc">자재명과 담당자 정보를 다시 확인해 주세요.<br>등록되지 않은 경우 시운전팀에 문의하세요.</div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Bottom Bar -->
+        <div class="bottom-bar">
+            <span class="bottom-contact">문의: 시운전팀 내선 1234 | 긴급 연락처: 010-0000-0000</span>
+            <span class="bottom-brand">HANWHA OCEAN</span>
+        </div>
+
+    </div>
+
+    <!-- Confirm Modal -->
+    <div class="modal-overlay" id="confirmModal">
+        <div class="modal-box">
+            <svg viewBox="0 0 24 24">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
+            </svg>
+            <h3>선적 확인 완료</h3>
+            <p id="modalMessage"></p>
+            <button class="btn-modal" onclick="closeModalAndReset()">확인</button>
+        </div>
+    </div>
+
+    <script>
+        // ===== Panel Height Sync =====
+        function syncPanelHeight() {
+            const input = document.querySelector('.input-panel');
+            const result = document.querySelector('.result-panel');
+            result.style.height = input.offsetHeight + 'px';
+        }
+        window.addEventListener('load', syncPanelHeight);
+
+        // ===== Clock =====
+        function updateClock() {
+            const now = new Date();
+            const days = ['일', '월', '화', '수', '목', '금', '토'];
+            const y = now.getFullYear();
+            const m = String(now.getMonth() + 1).padStart(2, '0');
+            const d = String(now.getDate()).padStart(2, '0');
+            const day = days[now.getDay()];
+            const hh = String(now.getHours()).padStart(2, '0');
+            const mm = String(now.getMinutes()).padStart(2, '0');
+            document.getElementById('currentDate').textContent = `${y}년 ${m}월 ${d}일 (${day})`;
+            document.getElementById('currentTime').textContent = `${hh}:${mm}`;
+        }
+        updateClock();
+        setInterval(updateClock, 10000);
+
+        // ===== Demo Data =====
+        const cargoData = [
+            { cargoName: '계측 장비', managerName: '홍길동', managerPhone: '010-1234-5478', qty: '2 박스 / 60 kg', ship: 'H2345 호선', time: '2026-03-20 09:00', tug: '옥포1호' },
+            { cargoName: '엔진 베어링', managerName: '김부품', managerPhone: '010-1111-2222', qty: '3 박스 / 250 kg', ship: 'H2345 호선', time: '2026-03-20 09:00', tug: '옥포1호' },
+            { cargoName: '전기 패널', managerName: '이전장', managerPhone: '010-2222-3333', qty: '1 대 / 180 kg', ship: 'H2346 호선', time: '2026-03-20 10:30', tug: '옥포2호' },
+            { cargoName: '밸브 어셈블리', managerName: '박밸브', managerPhone: '010-3333-4444', qty: '5 개 / 90 kg', ship: 'H2345 호선', time: '2026-03-20 09:00', tug: '옥포1호' },
+            { cargoName: '유압 호스', managerName: '최유압', managerPhone: '010-4444-5555', qty: '10 m / 30 kg', ship: 'H2347 호선', time: '2026-03-20 14:00', tug: '옥포3호' },
+            { cargoName: '안전 장비 세트', managerName: '정안전', managerPhone: '010-5555-6666', qty: '2 세트 / 45 kg', ship: 'H2346 호선', time: '2026-03-20 10:30', tug: '옥포2호' },
+        ];
+
+        // ===== Phone Format =====
+        function formatPhone(value) {
+            const num = value.replace(/[^0-9]/g, '');
+            if (num.length <= 3) return num;
+            if (num.length <= 7) return num.slice(0, 3) + '-' + num.slice(3);
+            return num.slice(0, 3) + '-' + num.slice(3, 7) + '-' + num.slice(7, 11);
+        }
+
+        document.getElementById('inputPhone').addEventListener('input', function (e) {
+            e.target.value = formatPhone(e.target.value);
+        });
+
+        // ===== Search =====
+        function searchCargo() {
+            if (!document.getElementById('inputCargo').value.trim() && !document.getElementById('inputManager').value.trim() && !document.getElementById('inputPhone').value.trim()) {
+                document.getElementById('inputCargo').value = '계측 장비';
+                document.getElementById('inputManager').value = '홍길동';
+                document.getElementById('inputPhone').value = '010-1234-5478';
+            }
+            const cargo = document.getElementById('inputCargo').value.trim();
+            const manager = document.getElementById('inputManager').value.trim();
+            const phone = document.getElementById('inputPhone').value.trim();
+
+            if (!cargo || !manager || !phone) {
+                alert('자재명, 담당자 이름, 전화번호를 모두 입력해 주세요.');
+                return;
+            }
+
+            const found = cargoData.find(d =>
+                d.managerName === manager && d.managerPhone === phone
+            );
+
+            document.getElementById('emptyState').style.display = 'none';
+            document.getElementById('resultCard').classList.remove('show');
+            document.getElementById('errorCard').classList.remove('show');
+
+            if (found) {
+                document.getElementById('resultManagerName').textContent = found.managerName + ' 담당자';
+                document.getElementById('resultCargoName').textContent = found.cargoName;
+                document.getElementById('resultQty').textContent = found.qty;
+                document.getElementById('resultShip').textContent = found.ship;
+                document.getElementById('resultTime').textContent = found.time;
+                document.getElementById('resultCard').classList.add('show');
+            } else {
+                document.getElementById('errorCard').classList.add('show');
+            }
+        }
+
+        // ===== Clear =====
+        function clearForm() {
+            document.getElementById('inputCargo').value = '';
+            document.getElementById('inputManager').value = '';
+            document.getElementById('inputPhone').value = '';
+            document.getElementById('emptyState').style.display = '';
+            document.getElementById('resultCard').classList.remove('show');
+            document.getElementById('errorCard').classList.remove('show');
+            document.getElementById('inputCargo').focus();
+        }
+
+        // ===== Confirm =====
+        function confirmCargo() {
+            const manager = document.getElementById('resultManagerName').textContent;
+            const cargo = document.getElementById('resultCargoName').textContent;
+            document.getElementById('modalMessage').innerHTML =
+                `${manager}의 <strong>${cargo}</strong> 선적이 확인되었습니다.<br>통선 출발 시간에 맞춰 준비해 주세요.`;
+            document.getElementById('confirmModal').classList.add('show');
+        }
+
+        function closeModalAndReset() {
+            document.getElementById('confirmModal').classList.remove('show');
+            clearForm();
+        }
+
+        // ===== Enter key =====
+        document.getElementById('inputCargo').addEventListener('keydown', function (e) {
+            if (e.key === 'Enter') document.getElementById('inputManager').focus();
+        });
+        document.getElementById('inputManager').addEventListener('keydown', function (e) {
+            if (e.key === 'Enter') document.getElementById('inputPhone').focus();
+        });
+        document.getElementById('inputPhone').addEventListener('keydown', function (e) {
+            if (e.key === 'Enter') searchCargo();
+        });
+    </script>
+</body>
+
+</html>

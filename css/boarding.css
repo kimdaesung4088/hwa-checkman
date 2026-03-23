@@ -1,0 +1,530 @@
+/* ===================================================
+   boarding.css - 승선자 확인 화면 스타일
+   시운전 Check Man | 한화오션
+=================================================== */
+
+/* ===== Page Header ===== */
+.page-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: 32px;
+    flex-shrink: 0;
+}
+
+.btn-back {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: #FFFFFF;
+    border: none;
+    box-shadow: var(--shadow-card);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: box-shadow 0.15s, transform 0.15s;
+    flex-shrink: 0;
+}
+
+.btn-back:hover {
+    box-shadow: var(--shadow-card-hover);
+    transform: translateY(-1px);
+}
+
+.btn-back:active {
+    transform: scale(0.97);
+}
+
+.btn-back svg {
+    width: 24px;
+    height: 24px;
+    fill: var(--navy);
+}
+
+.page-title-area {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.page-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: var(--navy);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.page-icon svg {
+    width: 24px;
+    height: 24px;
+    fill: var(--white);
+}
+
+.page-title {
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--text-primary);
+}
+
+.page-subtitle {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-muted);
+    margin-top: 2px;
+}
+
+/* ===== Main Content ===== */
+.content {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 48px;
+    padding: 24px 0;
+}
+
+/* ===== Input Panel ===== */
+.input-panel {
+    width: 680px;
+    background: var(--white);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-card);
+    padding: 48px;
+}
+
+.input-panel h2 {
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+}
+
+.input-panel .desc {
+    font-size: 15px;
+    color: var(--text-muted);
+    margin-bottom: 36px;
+    line-height: 1.5;
+}
+
+.form-group {
+    margin-bottom: 28px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text-secondary);
+    margin-bottom: 10px;
+}
+
+.form-group label .required {
+    color: var(--danger);
+    margin-left: 4px;
+}
+
+.input-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--input-bg);
+    border-radius: 16px;
+    padding: 0 20px;
+    height: 64px;
+    border: 2px solid transparent;
+    transition: border-color 0.2s ease;
+}
+
+.input-wrap:focus-within {
+    border-color: var(--navy);
+}
+
+.input-wrap svg {
+    width: 22px;
+    height: 22px;
+    fill: var(--text-muted);
+    flex-shrink: 0;
+}
+
+.input-wrap input {
+    flex: 1;
+    border: none;
+    background: transparent;
+    font-family: inherit;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--text-primary);
+    outline: none;
+}
+
+.input-wrap input::placeholder {
+    color: var(--text-muted);
+    font-weight: 400;
+}
+
+.btn-row {
+    display: flex;
+    gap: 14px;
+    margin-top: 40px;
+}
+
+.btn-primary {
+    flex: 1;
+    height: 68px;
+    border: none;
+    border-radius: 18px;
+    background: var(--btn-primary);
+    color: var(--white);
+    font-family: inherit;
+    font-size: 22px;
+    font-weight: 800;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.btn-primary:active {
+    background: #E05E0A;
+    transform: scale(0.98);
+}
+
+.btn-primary svg {
+    width: 24px;
+    height: 24px;
+    fill: var(--white);
+}
+
+.btn-test {
+    height: 68px;
+    padding: 0 24px;
+    border: 2px dashed #BBBBBB;
+    border-radius: 18px;
+    background: transparent;
+    color: #AAAAAA;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: border-color 0.15s, color 0.15s;
+}
+.btn-test:hover { border-color: #FD6E12; color: #FD6E12; }
+
+.btn-secondary {
+    width: 68px;
+    height: 68px;
+    border: none;
+    border-radius: 18px;
+    background: var(--bg);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.15s ease;
+}
+
+.btn-secondary:active {
+    transform: scale(0.96);
+}
+
+.btn-secondary svg {
+    width: 24px;
+    height: 24px;
+    fill: var(--text-secondary);
+}
+
+/* ===== Result Panel ===== */
+.result-panel {
+    width: 680px;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Empty State */
+.empty-state {
+    flex: 1;
+    background: var(--white);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-card);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+}
+
+.empty-state svg {
+    width: 80px;
+    height: 80px;
+    fill: var(--text-muted);
+    opacity: 0.4;
+}
+
+.empty-state p {
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+.empty-state .hint {
+    font-size: 18px;
+    font-weight: 400;
+    color: var(--text-muted);
+    opacity: 0.7;
+}
+
+/* Result Card */
+.result-card {
+    display: none;
+    flex-direction: column;
+    flex: 1;
+    background: var(--white);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-card);
+    padding: 40px 44px;
+}
+
+.result-card.show {
+    display: flex;
+}
+
+.result-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 32px;
+    padding-bottom: 24px;
+    border-bottom: 2px solid var(--bg);
+}
+
+.result-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #E8F5E9;
+    color: var(--green);
+    font-size: 16px;
+    font-weight: 700;
+    padding: 10px 20px;
+    border-radius: 12px;
+}
+
+.result-badge svg {
+    width: 20px;
+    height: 20px;
+    fill: var(--green);
+}
+
+.result-name {
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--text-primary);
+    margin-left: 8px;
+}
+
+.result-items {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.result-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 18px 20px;
+    background: var(--bg);
+    border-radius: 16px;
+}
+
+.result-item-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.result-item-icon svg {
+    width: 22px;
+    height: 22px;
+    fill: var(--white);
+}
+
+.result-item-icon.ship {
+    background: var(--navy);
+}
+
+.result-item-icon.time {
+    background: var(--accent);
+}
+
+.result-item-icon.location {
+    background: var(--green);
+}
+
+.result-item-icon.tug {
+    background: var(--purple);
+}
+
+.result-item-text {
+    flex: 1;
+}
+
+.result-item-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+}
+
+.result-item-value {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--text-primary);
+}
+
+.btn-confirm {
+    margin-top: 28px;
+    height: 64px;
+    border: none;
+    border-radius: 18px;
+    background: #FD6E12;
+    color: var(--white);
+    font-family: inherit;
+    font-size: 20px;
+    font-weight: 800;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.btn-confirm:active {
+    background: #E05A00;
+    transform: scale(0.98);
+}
+
+.btn-confirm svg {
+    width: 24px;
+    height: 24px;
+    fill: var(--white);
+}
+
+/* ===== Error Card ===== */
+.error-card {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+    background: var(--white);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-card);
+    padding: 40px 44px;
+    gap: 16px;
+}
+
+.error-card.show {
+    display: flex;
+}
+
+.error-card svg {
+    width: 64px;
+    height: 64px;
+    fill: var(--danger);
+    opacity: 0.7;
+}
+
+.error-card .error-title {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--danger);
+}
+
+.error-card .error-desc {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--text-muted);
+    text-align: center;
+    line-height: 1.6;
+}
+
+/* ===== Confirm Modal ===== */
+.modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 1920px;
+    height: 1080px;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-overlay.show {
+    display: flex;
+}
+
+.modal-box {
+    background: var(--white);
+    border-radius: var(--radius);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+    padding: 52px 56px;
+    text-align: center;
+    max-width: 520px;
+}
+
+.modal-box svg {
+    width: 72px;
+    height: 72px;
+    fill: var(--green);
+    margin-bottom: 20px;
+}
+
+.modal-box h3 {
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--text-primary);
+    margin-bottom: 12px;
+}
+
+.modal-box p {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--text-muted);
+    line-height: 1.6;
+    margin-bottom: 36px;
+}
+
+.modal-box .btn-modal {
+    width: 100%;
+    height: 60px;
+    border: none;
+    border-radius: 16px;
+    background: var(--navy);
+    color: var(--white);
+    font-family: inherit;
+    font-size: 20px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.modal-box .btn-modal:active {
+    background: #15304d;
+    transform: scale(0.98);
+}

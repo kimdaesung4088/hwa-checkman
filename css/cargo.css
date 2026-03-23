@@ -1,0 +1,25 @@
+/* ===================================================
+   cargo.css - 자재 확인 화면 스타일 (오버라이드)
+   시운전 Check Man | 한화오션
+=================================================== */
+
+/* 페이지 아이콘: 오렌지 */
+.page-icon { background: var(--accent); }
+
+/* 인풋 포커스 테두리: 오렌지 */
+.input-wrap:focus-within { border-color: var(--accent); }
+
+/* 확인 버튼: 오렌지 */
+.btn-confirm { background: var(--accent); }
+.btn-confirm:active { background: #D85E0A; }
+
+/* 결과 배지: 오렌지 계열 */
+.result-badge {
+    background: #FFF3E0;
+    color: var(--accent);
+}
+.result-badge svg { fill: var(--accent); }
+
+/* 결과 아이콘 */
+.result-item-icon.cargo-icon { background: var(--accent); }
+.result-item-icon.qty-icon   { background: var(--navy); }

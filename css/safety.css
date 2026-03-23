@@ -1,0 +1,272 @@
+/* ===================================================
+   safety.css - 보호장구 셀프 체크 페이지 스타일
+   시운전 Check Man | 한화오션
+=================================================== */
+
+.kiosk { justify-content: space-between; }
+
+/* ===== Page Header ===== */
+.page-header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-top: 28px;
+    flex-shrink: 0;
+}
+
+.back-btn {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: #FFFFFF;
+    border: none;
+    box-shadow: var(--shadow-card);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: box-shadow 0.15s, transform 0.15s;
+    flex-shrink: 0;
+}
+.back-btn:hover { box-shadow: var(--shadow-card-hover); transform: translateY(-1px); }
+.back-btn:active { transform: scale(0.97); }
+.back-btn svg { width: 24px; height: 24px; fill: var(--navy); }
+
+.page-title {
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--text-primary);
+}
+
+/* ===== Guide Text ===== */
+.guide-text {
+    text-align: center;
+    margin-top: 12px;
+    flex-shrink: 0;
+}
+.guide-text p {
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--text-muted);
+}
+.guide-text strong {
+    color: var(--purple);
+}
+
+/* ===== Check Grid ===== */
+.check-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 28px;
+    max-width: 1100px;
+    width: 100%;
+    margin: 0 auto;
+    flex: 1;
+    padding: 20px 0;
+}
+
+/* ===== Check Card ===== */
+.check-card {
+    background: #FFFFFF;
+    border-radius: 32px;
+    box-shadow: var(--shadow-card);
+    display: flex;
+    align-items: center;
+    gap: 36px;
+    padding: 0 52px;
+    cursor: pointer;
+    border: 3px solid transparent;
+    transition: box-shadow 0.2s, border-color 0.2s, transform 0.15s;
+    user-select: none;
+    position: relative;
+    overflow: hidden;
+}
+.check-card:hover {
+    box-shadow: var(--shadow-card-hover);
+    transform: translateY(-2px);
+}
+.check-card:active { transform: scale(0.99); }
+
+.check-card.checked {
+    border-color: #FD6E12;
+    background: #FFFFFF;
+}
+
+/* Icon Box */
+.check-icon-box {
+    width: 96px;
+    height: 96px;
+    border-radius: 26px;
+    background: #FEE8D8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: background 0.2s;
+}
+.check-card.checked .check-icon-box {
+    background: #FD6E12;
+}
+.check-icon-box svg {
+    width: 48px;
+    height: 48px;
+    fill: #FD6E12;
+    transition: fill 0.2s;
+}
+.check-card.checked .check-icon-box svg {
+    fill: #FFFFFF;
+}
+
+/* Text */
+.check-body { flex: 1; }
+.check-name {
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+}
+.check-desc {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--text-muted);
+}
+
+/* Check Mark */
+.check-mark {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    border: 3px solid #D8D8D8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: background 0.2s, border-color 0.2s;
+    background: #FFFFFF;
+}
+.check-card.checked .check-mark {
+    background: #FD6E12;
+    border-color: #FD6E12;
+}
+.check-mark svg {
+    width: 26px;
+    height: 26px;
+    fill: #FFFFFF;
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+.check-card.checked .check-mark svg { opacity: 1; }
+
+/* ===== Bottom Action ===== */
+.bottom-action {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 4px;
+}
+
+.progress-info {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+.progress-info strong {
+    font-size: 20px;
+    color: var(--purple);
+}
+
+.btn-complete {
+    width: 320px;
+    height: 68px;
+    border: none;
+    border-radius: 18px;
+    background: #E0C8B8;
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 22px;
+    font-weight: 800;
+    cursor: not-allowed;
+    transition: background 0.2s, transform 0.15s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+.btn-complete.active {
+    background: #FD6E12;
+    cursor: pointer;
+}
+.btn-complete.active:hover { background: #E05A00; }
+.btn-complete.active:active { transform: scale(0.98); }
+.btn-complete svg {
+    width: 24px;
+    height: 24px;
+    fill: #FFFFFF;
+}
+
+/* ===== Complete Modal ===== */
+.modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 1920px;
+    height: 1080px;
+    background: rgba(0,0,0,0.4);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+}
+.modal-overlay.show { display: flex; }
+
+.modal-box {
+    background: #FFFFFF;
+    border-radius: var(--radius);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+    padding: 60px 64px;
+    text-align: center;
+    width: 520px;
+}
+.modal-box .modal-icon {
+    width: 88px;
+    height: 88px;
+    border-radius: 50%;
+    background: #FD6E12;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 24px;
+}
+.modal-box .modal-icon svg {
+    width: 44px;
+    height: 44px;
+    fill: #FFFFFF;
+}
+.modal-box h3 {
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--text-primary);
+    margin-bottom: 12px;
+}
+.modal-box p {
+    font-size: 17px;
+    font-weight: 500;
+    color: var(--text-muted);
+    line-height: 1.6;
+    margin-bottom: 40px;
+}
+.btn-modal {
+    width: 100%;
+    height: 64px;
+    border: none;
+    border-radius: 16px;
+    background: #1B3A5C;
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 20px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: background 0.15s, transform 0.15s;
+}
+.btn-modal:active { background: #112840; transform: scale(0.98); }
